@@ -1,0 +1,116 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block register_content %}
+<div class="container-fluid py-3" style="background: #f8f9fa;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-10">
+        <div class="card shadow border-0 rounded">
+          <div class="row g-0">
+            <!-- Phần hình ảnh -->
+            <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center text-white border-0 rounded" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+              <div class="text-center p-4">
+                <img src="{% static 'app/images/logo.png' %}" alt="DuckToys Logo" class="mb-4 border-0 rounded" width="120" height="120">
+                <h3 class="fw-bold mb-3">Chào mừng đến với DuckToys!</h3>
+                <p class="mb-0">Khám phá thế giới mô hình đầy màu sắc</p>
+                <div class="mt-4">
+                  <small>Đã có tài khoản?</small>
+                  <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm ms-2">Đăng nhập ngay</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phần form -->
+            <div class="col-lg-6">
+              <div class="card-body p-2 p-md-4">
+                <div class="text-center mb-2">
+                  <h2 class="fw-bold" style="color: #1e3c72;">Tạo tài khoản</h2>
+                  <p class="text-muted">Đăng ký để nhận ưu đãi đặc biệt</p>
+                </div>
+
+                <form method="POST" action="" class="mx-auto" style="max-width: 280px;">
+                  {% csrf_token %}
+                  
+                  <!-- Thông báo lỗi -->
+                  {% if form.errors %}
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Có lỗi xảy ra!</strong> Vui lòng kiểm tra lại thông tin.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                  {% endif %}
+
+                  <div class="row g-3">
+                    <!-- Username -->
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Tên đăng nhập <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <span class="input-group-text" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none;">
+                          <i class="bi bi-person-fill text-white"></i>
+                        </span>
+                        {{ form.username }}
+                      </div>
+                      {% if form.username.errors %}
+                      <div class="text-danger small mt-1">Tên đã có người dùng</div>
+                      {% endif %}
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <span class="input-group-text" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none;">
+                          <i class="bi bi-envelope-fill text-white"></i>
+                        </span>
+                        {{ form.email }}
+                      </div>
+                      {% if form.email.errors %}
+                      <div class="text-danger small mt-1">{{ form.email.errors }}</div>
+                      {% endif %}
+                    </div>
+
+
+                    <!-- Password 1 -->
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <span class="input-group-text" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none;">
+                          <i class="bi bi-lock-fill text-white"></i>
+                        </span>
+                        {{ form.password1 }}
+                      </div>
+                      {% if form.password1.errors %}
+                      <div class="text-danger small mt-1">{{ form.password1.errors }}</div>
+                      {% endif %}
+                    </div>
+
+                    <!-- Password 2 -->
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <span class="input-group-text" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none;">
+                          <i class="bi bi-shield-lock-fill text-white"></i>
+                        </span>
+                        {{ form.password2 }}
+                      </div>
+                      {% if form.password2.errors %}
+                      <div class="text-danger small mt-1">{{form.password2.errors}}</div>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  <!-- Submit button -->
+                  <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-lg fw-semibold py-2" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none; color: white;">
+                      <i class="bi bi-person-plus-fill me-2"></i>Đăng ký tài khoản
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

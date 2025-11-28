@@ -1,0 +1,83 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block main-content %}
+{% for product in products %}
+<div class="container my-4">
+    <div class="card shadow border-0 rounded-3">
+        <div class="row g-0">
+            <!-- Product Images -->
+            <div class="col-lg-5 bg-light">
+                <div class="p-4">
+                    <img src="{{product.imageURL}}" 
+                         alt="{{ product.name }}" 
+                         class="img-fluid rounded-3 w-100" 
+                         style="object-fit: contain; height: 350px;">
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-lg-7">
+                <div class="p-4">
+                    <h2 class="fw-bold text-dark mb-3">{{ product.name }}</h2>
+                    
+                    <!-- Price Badge -->
+                    <div class="mb-3">
+                        <span class="badge bg-primary text-white p-2 rounded-pill fs-5">
+                            <i class="bi bi-tag-fill me-2"></i>{{ product.price|intcomma }} VNĐ
+                        </span>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <h6 class="fw-semibold text-secondary mb-2">
+                            <i class="bi bi-info-circle-fill me-2"></i>Mô tả sản phẩm
+                        </h6>
+                        <div class="alert alert-light border-start border-primary border-3 py-2 px-3" role="alert">
+                            <p class="mb-0 small text-secondary">{{ product.detail }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="mb-3">
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-success-subtle text-success border border-success py-2 px-3">
+                                <i class="bi bi-shield-check me-1"></i> Bảo hành chính hãng
+                            </span>
+                            <span class="badge bg-info-subtle text-info border border-info py-2 px-3">
+                                <i class="bi bi-truck me-1"></i> Miễn phí vận chuyển
+                            </span>
+                            <span class="badge bg-danger-subtle text-danger border border-danger py-2 px-3">
+                                <i class="bi bi-arrow-clockwise me-1"></i> Đổi trả 7 ngày
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart Button -->
+                    <div class="d-grid mb-3">
+                        <button data-product="{{product.id}}" 
+                                data-action="add" 
+                                class="btn btn-success btn-lg rounded-pill update-cart">
+                            <i class="bi bi-cart-plus me-2"></i>
+                            <span class="fw-semibold">Thêm vào giỏ hàng</span>
+                        </button>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="alert alert-info d-flex align-items-center py-2 mb-0" role="alert">
+                        <i class="bi bi-telephone-fill fs-5 me-2"></i>
+                        <div>
+                            <small class="d-block">Cần hỗ trợ?</small>
+                            <strong class="small">Hotline: 0705367994</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock main-content %}

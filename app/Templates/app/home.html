@@ -1,0 +1,203 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block banner %}
+  <div class="container my-4">
+    <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+          aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+          aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+          aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <img src="{% static 'app/images/mainbanner.jpg' %}" class="d-block w-100" alt="Triệu Vân" height="400px">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-3">
+            <h4>Khuyến mãi tháng 11</h4>
+            <p>Giảm giá 20% cho tất cả đơn hàng trên 500k</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <img src="{% static 'app/images/natra.webp' %}" class="d-block w-100" alt="Natra" height="400px">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-3">
+            <h4>Nhiều ưu đãi</h4>
+            <p>Ưu đãi hấp dẫn cho khách hàng thân thiết</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <img src="{% static 'app/images/percival.webp' %}" class="d-block w-100" alt="Percival" height="400px">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded p-3">
+            <h4>Sản phẩm mới</h4>
+            <p>Những mẫu mô hình kit mới nhất đã có mặt tại DuckToys</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nút điều hướng -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+  <!-- Features Section -->
+  <div class="container my-5">
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center p-3 hover-lift" style="background:#e9ecef;">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="bi bi-truck fs-1 text-primary"></i>
+            </div>
+            <h6 class="fw-bold">Miễn phí vận chuyển</h6>
+            <p class="text-muted small mb-0">Cho đơn hàng trên 300k</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center p-3 hover-lift" style="background:#e9ecef;">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="bi bi-shield-check fs-1 text-success"></i>
+            </div>
+            <h6 class="fw-bold">Sản phẩm chính hãng</h6>
+            <p class="text-muted small mb-0">100% hàng nhập khẩu</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center p-3 hover-lift" style="background:#e9ecef;">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="bi bi-headset fs-1 text-info"></i>
+            </div>
+            <h6 class="fw-bold">Hỗ trợ 24/7</h6>
+            <p class="text-muted small mb-0">Tư vấn nhiệt tình</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center p-3 hover-lift" style="background:#e9ecef;">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="bi bi-arrow-clockwise fs-1 text-warning"></i>
+            </div>
+            <h6 class="fw-bold">Đổi trả dễ dàng</h6>
+            <p class="text-muted small mb-0">Trong vòng 7 ngày</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock banner %}
+
+
+{% block main-content %}
+  <!-- PHẦN 1: MODEL KIT NỔI BẬT -->
+  <div class="container my-5">
+    <div class="text-center mb-4">
+      <h3 class="fw-bold mb-2" style="color: #1e3c72;">MODEL KIT NỔI BẬT</h3>
+      <div class="mx-auto" style="width: 80px; height: 3px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border-radius: 10px;"></div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+      {% for product in featured_products %}
+      <div class="col">
+        <div class="card h-100 border-0 product-card shadow-sm position-relative overflow-hidden" style="transition: all 0.3s ease;">
+          <div class="position-relative overflow-hidden">
+            <img src="{{ product.imageURL }}" class="card-img-top product-img" alt="{{ product.name }}"
+                 style="height: 220px; object-fit: cover; transition: transform 0.3s ease;">
+          </div>
+
+          <div class="card-body text-center d-flex flex-column p-3">
+            <h6 class="card-title fw-bold mb-2 text-truncate" style="color: #1e3c72;">{{ product.name }}</h6>
+            <p class="fw-bold mb-3" style="color: #f5576c; font-size: 1.1rem;">{{ product.price|intcomma }} VNĐ</p>
+
+            <div class="d-flex justify-content-center gap-2 mt-auto">
+              <a href="{% url 'detail' %}?id={{ product.id }}"
+                 class="btn btn-sm flex-grow-1 text-decoration-none"
+                 style="border: 2px solid #2a5298; color: #2a5298; background: white; font-size: 0.85rem;">
+                <i class="bi bi-eye"></i> Chi tiết
+              </a>
+              <button data-product="{{ product.id }}" data-action="add"
+                      class="btn btn-sm text-white update-cart flex-grow-1"
+                      style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none; font-size: 0.85rem;">
+                <i class="bi bi-cart-plus"></i> Thêm
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+  <!-- PHẦN 2: HÀNG BANDAI CHÍNH HÃNG – ĐỒNG BỘ HOÀN TOÀN VỚI PHẦN TRÊN -->
+  <div class="container my-5">
+    <div class="text-center mb-5">
+      <h3 class="fw-bold mb-2" style="color: #c0392b;">HÀNG BANDAI CHÍNH HÃNG</h3>
+      <p class="lead text-muted">Gunpla • Figure • Premium Bandai Limited</p>
+      <div class="mx-auto" style="width: 120px; height: 4px; background: linear-gradient(90deg, #c0392b, #e74c3c); border-radius: 10px;"></div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+      {% for product in bandai_products %}
+      <div class="col">
+        <div class="card h-100 border-0 product-card shadow-sm position-relative overflow-hidden" style="transition: all 0.3s ease;">
+          
+          <!-- Badge BANDAI -->
+          <span class="position-absolute top-0 start-0 m-2 badge text-white px-3 py-1 z-3"
+                style="background: linear-gradient(45deg, #c0392b, #e74c3c); font-size: 0.75rem; letter-spacing: 0.5px;">
+            BANDAI
+          </span>
+
+          <div class="position-relative overflow-hidden">
+            <img src="{{ product.imageURL }}" class="card-img-top product-img" alt="{{ product.name }}"
+                 style="height: 220px; object-fit: cover; transition: transform 0.3s ease;">
+          </div>
+
+          <div class="card-body text-center d-flex flex-column p-3">
+            <h6 class="card-title fw-bold mb-2 text-truncate" style="color: #1e3c72;">{{ product.name }}</h6>
+            <p class="fw-bold mb-3" style="color: #e74c3c; font-size: 1.1rem;">{{ product.price|intcomma }} VNĐ</p>
+
+            <div class="d-flex justify-content-center gap-2 mt-auto">
+              <!-- Nút Chi tiết – giữ nguyên kiểu xanh nhưng đổi nhẹ sang tông đỏ cho Bandai -->
+              <a href="{% url 'detail' %}?id={{ product.id }}"
+                 class="btn btn-sm flex-grow-1 text-decoration-none"
+                 style="border: 2px solid #e74c3c; color: #e74c3c; background: white; font-size: 0.85rem;">
+                <i class="bi bi-eye"></i> Chi tiết
+              </a>
+
+              <!-- Nút Thêm – đổi thành đỏ Bandai -->
+              <button data-product="{{ product.id }}" data-action="add"
+                      class="btn btn-sm text-white update-cart flex-grow-1"
+                      style="background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); border: none; font-size: 0.85rem;">
+                <i class="bi bi-cart-plus"></i> Thêm
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="mt-3 text-end">
+      <a href="{% url 'shop' %}" class="btn btn-success add-btn btn-sm px-4 py-2">
+         Xem tất cả sản phẩm →
+      </a>
+    </div>
+  </div>
+{% endblock main-content %}

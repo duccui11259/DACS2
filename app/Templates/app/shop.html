@@ -1,0 +1,58 @@
+{% extends "app/base.html" %}
+{% load humanize %}
+
+{% block main-content %}
+<div class="container my-5">
+
+  <!-- Bộ lọc -->
+  <form method="get" class="row mb-4 g-3">
+
+    <div class="col-md-4">
+      <select name="sort" class="form-select">
+        <option value="">Sắp xếp theo giá</option>
+        <option value="low" {% if sort == "low" %}selected{% endif %}>Giá thấp → cao</option>
+        <option value="high" {% if sort == "high" %}selected{% endif %}>Giá cao → thấp</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">Lọc</button>
+    </div>
+
+  </form>
+
+  <h3 class="fw-bold mb-4">Tất cả sản phẩm</h3>
+
+ 
+<div class="row row-cols-1 row-cols-md-4 g-4">
+      {% for product in products %}
+      <div class="col">
+        <div class="card h-100 border-0 product-card shadow-sm position-relative overflow-hidden" style="transition: all 0.3s ease;">
+          <div class="position-relative overflow-hidden">
+            <img src="{{ product.imageURL }}" class="card-img-top product-img" alt="{{ product.name }}"
+                 style="height: 220px; object-fit: cover; transition: transform 0.3s ease;">
+          </div>
+
+          <div class="card-body text-center d-flex flex-column p-3">
+            <h6 class="card-title fw-bold mb-2 text-truncate" style="color: #1e3c72;">{{ product.name }}</h6>
+            <p class="fw-bold mb-3" style="color: #f5576c; font-size: 1.1rem;">{{ product.price|intcomma }} VNĐ</p>
+
+            <div class="d-flex justify-content-center gap-2 mt-auto">
+              <a href="{% url 'detail' %}?id={{ product.id }}"
+                 class="btn btn-sm flex-grow-1 text-decoration-none"
+                 style="border: 2px solid #2a5298; color: #2a5298; background: white; font-size: 0.85rem;">
+                <i class="bi bi-eye"></i> Chi tiết
+              </a>
+              <button data-product="{{ product.id }}" data-action="add"
+                      class="btn btn-sm text-white update-cart flex-grow-1"
+                      style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: none; font-size: 0.85rem;">
+                <i class="bi bi-cart-plus"></i> Thêm
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+</div>
+{% endblock %}

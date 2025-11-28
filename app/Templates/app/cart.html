@@ -1,0 +1,85 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block cart_content %}
+<div class="container my-3">
+  <div class="card shadow-lg border-0">
+    <div class="card-body">
+      <!-- Nút quay lại -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="{% url 'base' %}" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-arrow-left"></i> Tiếp tục mua hàng
+        </a>
+        <h4 class="fw-semibold text-primary mb-0">Giỏ hàng của bạn</h4>
+      </div>
+
+      <!-- Tổng kết -->
+      <div class="d-flex justify-content-between align-items-center bg-light rounded p-3 mb-4">
+        <div><strong>Sản phẩm:</strong> {{order.get_cart_items}}</div>
+        <div ><strong>Tổng tiền:</strong> <strong class="text-danger">{{order.get_cart_total | intcomma}} VND </strong></div>
+        <a href="{% url 'checkout' %}" class="btn btn-success btn-sm">
+          Thanh toán <i class="bi bi-credit-card"></i>
+        </a>
+      </div>
+
+      <!-- Danh sách sản phẩm -->
+      <div class="table-responsive">
+        <table class="table align-middle text-center">
+          <thead class="table-primary">
+            <tr>
+              <th scope="col" style="width: 120px;">Sản phẩm</th>
+              <th scope="col">Tên</th>
+              <th scope="col">Giá</th>
+              <th scope="col">Số lượng</th>
+              <th scope="col">Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for item in items %}
+            <tr>
+              <td>
+                <div class="d-flex justify-content-center">
+                  <img src="{{item.product.imageURL}}" alt="{{item.product.name}}"
+                       class="img-fluid rounded shadow-sm product-image" 
+                       style="max-width: 100px; max-height: 100px; object-fit: contain;">
+                </div>
+              </td>
+              <td class="fw-semibold">{{item.product.name}}</td>
+              <td>{{item.product.price | intcomma}} VND</td>
+              <td>
+                <div class="d-flex justify-content-center align-items-center gap-2">
+                  <button data-product="{{item.product.id}}" data-action ="remove" class="btn btn-outline-secondary btn-sm update-cart">
+                    <i class="bi bi-dash"></i>
+                  </button>
+                  <span class="fw-semibold">{{item.quantity}}</span>
+                  <button data-product="{{item.product.id}}" data-action ="add" class="btn btn-outline-secondary btn-sm update-cart">
+                    <i class="bi bi-plus"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="fw-semibold">{{item.get_total | intcomma}} VND</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.product-image {
+  width: auto;
+  height: auto;
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+/* Đảm bảo cột ảnh có đủ không gian */
+.table td:first-child {
+  width: 120px;
+  min-width: 120px;
+}
+</style>
+{% endblock cart_content %}

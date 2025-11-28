@@ -1,0 +1,174 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content_checkout %}
+<div class="container my-3">
+  <div class="row g-5">
+    <!-- Form thông tin giao hàng -->
+    <div class="col-lg-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+          <h4 class="fw-bold text-primary mb-4">
+            <i class="bi bi-truck"></i> Thông tin giao hàng
+          </h4>
+          
+          <!-- Hiển thị thông báo lỗi -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="POST" id="form">
+            {% csrf_token %}
+            
+            <!-- Hiển thị lỗi form -->
+            {% if form.errors %}
+              <div class="alert alert-danger">
+                <strong>Vui lòng sửa các lỗi sau:</strong>
+                {{ form.errors }}
+              </div>
+            {% endif %}
+            
+            <!-- Các trường form -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{{ form.name.label }}</label>
+              {{ form.name }}
+              {% if form.name.errors %}
+                <div class="text-danger small">{{ form.name.errors }}</div>
+              {% endif %}
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{{ form.mobile.label }}</label>
+              {{ form.mobile }}
+              {% if form.mobile.errors %}
+                <div class="text-danger small">{{ form.mobile.errors }}</div>
+              {% endif %}
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{{ form.email.label }}</label>
+              {{ form.email }}
+              {% if form.email.errors %}
+                <div class="text-danger small">{{ form.email.errors }}</div>
+              {% endif %}
+            </div>
+            
+            <div class="mb-3">
+              <label class="form-label fw-semibold">{{ form.address.label }}</label>
+              {{ form.address }}
+              {% if form.address.errors %}
+                <div class="text-danger small">{{ form.address.errors }}</div>
+              {% endif %}
+            </div>
+            
+            {{ form.city }}
+
+            <div class="d-grid">
+              <button type="submit" id="form-button" class="btn btn-success btn-lg">
+                Tiếp tục thanh toán <i class="bi bi-arrow-right-circle"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tóm tắt đơn hàng -->
+    <div class="col-lg-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold text-primary">
+              <i class="bi bi-bag-check"></i> Tóm tắt đơn hàng
+            </h4>
+            <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-arrow-left"></i> Giỏ hàng
+            </a>
+          </div>
+
+          {% if items %}
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr class="text-center">
+                  <th style="width: 100px;">Sản phẩm</th>
+                  <th>Tên</th>
+                  <th>Giá</th>
+                  <th>Số lượng</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in items %}
+                <tr class="text-center">
+                  <td>
+                    <div class="d-flex justify-content-center">
+                      <img src="{{ item.product.imageURL }}" alt="{{ item.product.name }}" 
+                           class="rounded shadow-sm product-image-checkout" 
+                           style="max-width: 80px; max-height: 80px; object-fit: contain;">
+                    </div>
+                  </td>
+                  <td class="fw-semibold">{{ item.product.name }}</td>
+                  <td>{{ item.product.price|intcomma }} VND</td>
+                  <td>{{ item.quantity }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between fw-bold fs-5">
+            <span>Tổng sản phẩm: {{ order.get_cart_items }}</span>
+            <span class="text-danger">{{ order.get_cart_total|intcomma }} VND</span>
+          </div>
+          {% else %}
+          <div class="text-center py-4">
+            <i class="bi bi-cart-x display-1 text-muted"></i>
+            <p class="text-muted mt-3">Giỏ hàng của bạn đang trống</p>
+          </div>
+          {% endif %}
+
+          <div class="alert alert-info mt-4 text-center" role="alert">
+            <i class="bi bi-info-circle"></i> Vui lòng kiểm tra lại thông tin trước khi thanh toán.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.product-image-checkout {
+  width: auto;
+  height: auto;
+  max-width: 80px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+/* Đảm bảo cột ảnh có đủ không gian */
+.table td:first-child {
+  width: 100px;
+  min-width: 100px;
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+  .product-image-checkout {
+    max-width: 60px;
+    max-height: 60px;
+  }
+  
+  .table td:first-child {
+    width: 80px;
+    min-width: 80px;
+  }
+}
+</style>
+{% endblock content_checkout %}

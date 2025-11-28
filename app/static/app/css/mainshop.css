@@ -1,0 +1,66 @@
+.product-img {
+  height: 220px;
+  /* Cố định chiều cao */
+  object-fit: cover;
+  /* Cắt ảnh cho vừa khung, không méo */
+  border-radius: 8px;
+  /* Bo góc nhẹ cho đẹp */
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* giúp footer ko che */
+html,
+body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+main {
+  flex: 1;
+}
+
+/* Hiệu ứng card */
+.product-card {
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(30, 60, 114, 0.2) !important;
+  border-color: #2a5298;
+}
+
+/* Đảm bảo ảnh và chữ không bị thay đổi */
+.product-img {
+  transition: none;
+}
+
+.product-card:hover .product-img {
+  transform: none;
+}
+
+/* Feature Cards */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+}

@@ -1,0 +1,304 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>DuckToys Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'app/css/style2.css' %}">
+    <link rel="stylesheet" href="{% static 'app/css/style3.css' %}">
+    <link rel="stylesheet" href="{% static 'app/css/mainshop.css' %}">
+
+    <!-- jQuery & Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+        var user = "{{ request.user }}"
+        function getCookie(name){
+        let cookieValue = null;
+          if (document.cookie && document.cookie !== '') {
+              const cookies = document.cookie.split(';');
+              for (let i = 0; i < cookies.length; i++) {
+                  const cookie = cookies[i].trim();
+                  // Does this cookie string begin with the name we want?
+                  if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                      cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                      break;
+                  }
+              }
+          }
+          return cookieValue;
+        }
+        const csrftoken = getCookie('csrftoken');
+    </script>
+    <!-- Owl Carousel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'base' %}">
+      <img src="{% static 'app/images/logo.png' %}" width="50" height="50" class="me-2 rounded-3">
+      DuckToys
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+
+      <!-- Left menu -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link text-white" href="{% url 'base' %}">Trang chủ</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            Model Kit
+          </a>
+          <ul class="dropdown-menu">
+            {% for cat in category %}
+            <li><a class="dropdown-item" href="{% url 'category' %}?category={{ cat.slug }}">{{ cat.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Tin tức</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#">Liên hệ</a></li>
+      </ul>
+
+      <!-- Search form -->
+      <form class="d-flex mx-3 my-2 my-lg-0" role="search" method="POST" action="{% url 'search' %}">
+        {% csrf_token %}
+        <div class="input-group">
+          <input class="form-control rounded-start-pill" type="search" placeholder="Tìm kiếm..." name="searchID">
+          <button class="btn btn-light rounded-end-pill px-3" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Right menu: User + Cart -->
+      <ul class="navbar-nav ms-auto d-flex align-items-center gap-2">
+
+        {% if request.user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center text-white" href="{% url 'order_history' %}">
+            <i class="bi bi-person-circle me-1"></i>{{ request.user.username }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'logout' %}">
+            <i class="bi bi-box-arrow-right me-1 "></i>Đăng xuất
+          </a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'login' %}">
+            <i class="bi bi-box-arrow-in-right me-1 text-white"></i>Đăng nhập
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'register' %}">Đăng ký</a>
+        </li>
+        {% endif %}
+        {% if request.user.is_staff %}
+        <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'admin_orders' %}">
+                <i class="bi bi-gear me-1"></i> Quản lý đơn hàng
+            </a>
+        </li>
+        {% endif %}
+        <!-- Cart -->
+        <li class="nav-item position-relative">
+          <a class="nav-link fs-4" href="{% url 'cart' %}">
+            <i class="bi bi-bag text-white"></i>
+          </a>
+          {% if cartItems %}
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ cartItems }}
+          </span>
+          {% endif %}
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- End Navbar -->
+
+<!-- Blocks for child templates -->
+{% block banner %}{% endblock banner %}
+{% block main-content %}{% endblock main-content %}
+{% block cart_content %}{% endblock cart_content %}
+{% block content_checkout %}{% endblock content_checkout %}
+{% block register_content %}{% endblock register_content %}
+
+
+<!-- Footer -->
+<footer class="text-white mt-auto" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+  <div class="container py-4">
+    <div class="row g-4">
+
+      <!-- Về DuckToys -->
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center mb-3">
+          <img src="{% static 'app/images/logo.png' %}" width="40" height="40" class="me-2 rounded-2">
+          <h5 class="mb-0 fw-bold">DuckToys</h5>
+        </div>
+        <p class="small text-white-50 mb-3">
+          Chuyên cung cấp mô hình, figure và phụ kiện chất lượng cao với giá tốt nhất thị trường.
+        </p>
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle" style="width: 35px; height: 35px; padding: 0; display: flex; align-items: center; justify-content: center;">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle" style="width: 35px; height: 35px; padding: 0; display: flex; align-items: center; justify-content: center;">
+            <i class="bi bi-twitter"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle" style="width: 35px; height: 35px; padding: 0; display: flex; align-items: center; justify-content: center;">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle" style="width: 35px; height: 35px; padding: 0; display: flex; align-items: center; justify-content: center;">
+            <i class="bi bi-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Liên kết nhanh -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold mb-3">Liên kết</h5>
+        <ul class="list-unstyled small">
+          <li class="mb-2">
+            <a href="{% url 'base' %}" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Trang chủ
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Sản phẩm
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Tin tức
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Về chúng tôi
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Chính sách -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold mb-3">Chính sách</h5>
+        <ul class="list-unstyled small">
+          <li class="mb-2">
+            <a href="#" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Chính sách đổi trả
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Bảo mật thông tin
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Vận chuyển
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" class="text-white-50 text-decoration-none">
+              <i class="bi bi-chevron-right me-1"></i>Thanh toán
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Liên hệ -->
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold mb-3">Liên hệ</h5>
+        <ul class="list-unstyled small mb-3">
+          <li class="mb-2 d-flex align-items-start">
+            <i class="bi bi-geo-alt-fill me-2 mt-1" style="color: #4facfe;"></i>
+            <span class="text-white-50">Ngũ Hành Sơn, Đà Nẵng, Việt Nam</span>
+          </li>
+          <li class="mb-2 d-flex align-items-start">
+            <i class="bi bi-envelope-fill me-2 mt-1" style="color: #4facfe;"></i>
+            <a href="mailto:ducnh.24ns@vku.udn.vn" class="text-white-50 text-decoration-none">
+              ducnh.24ns@vku.udn.vn
+            </a>
+          </li>
+          <li class="mb-2 d-flex align-items-start">
+            <i class="bi bi-phone-fill me-2 mt-1" style="color: #4facfe;"></i>
+            <a href="tel:+84705367994" class="text-white-50 text-decoration-none">
+              +84 705 367 994
+            </a>
+          </li>
+          <li class="mb-2 d-flex align-items-start">
+            <i class="bi bi-clock-fill me-2 mt-1" style="color: #4facfe;"></i>
+            <span class="text-white-50">T2 - T7: 8h - 21h | CN: 9h - 22h</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="my-4 border-white opacity-25">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+        <p class="mb-0 small text-white-50">
+          © 2025 <span class="fw-bold text-white">DuckToys</span>. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer a:hover {
+    color: #ffffff !important;
+    transform: translateX(3px);
+    transition: all 0.3s ease;
+  }
+  
+  footer .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+</style>
+
+<!-- Custom JS -->
+<script src="{% static 'app/js/j1.js' %}"></script>
+<script src="{% static 'app/js/j2.js' %}"></script>
+<script src="{% static 'app/js/j3.js' %}"></script>
+<script src="{% static 'app/js/cart.js' %}"></script>
+
+</body>
+</html>
